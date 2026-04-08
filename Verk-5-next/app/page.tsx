@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import Link from 'next/link'
 import styles from './news.module.scss'
 
@@ -8,7 +10,7 @@ type NewsItem = {
 }
 
 async function getNews(): Promise<NewsItem[]> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/newss?populate=*`)
+  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/newss?populate=*&sort=createdAt:desc`)
   if (!res.ok) throw new Error('Failed to fetch news')
   const data = await res.json()
   return data.data
