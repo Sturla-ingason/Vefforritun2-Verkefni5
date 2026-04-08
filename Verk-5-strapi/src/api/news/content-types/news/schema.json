@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "newss",
+  "info": {
+    "singularName": "news",
+    "pluralName": "newss",
+    "displayName": "News"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "required": true,
+      "minLength": 3,
+      "maxLength": 100
+    },
+    "Title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 100,
+      "required": true,
+      "unique": false
+    },
+    "content": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}
